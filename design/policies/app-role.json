@@ -1,0 +1,34 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowProductImageS3Access",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": "arn:aws:s3:::ec-product-images-prod/*"
+    },
+    {
+      "Sid": "AllowReadAppSecrets",
+      "Effect": "Allow",
+      "Action": [
+        "secretsmanager:GetSecretValue"
+      ],
+      "Resource": [
+        "arn:aws:secretsmanager:ap-northeast-1:<123456789012>:secret:ec/prod/db-credentials-*",
+        "arn:aws:secretsmanager:ap-northeast-1:<123456789012>:secret:ec/prod/payment-gw-apikey-*"
+      ]
+    },
+    {
+      "Sid": "AllowPublishOrderEventSNS",
+      "Effect": "Allow",
+      "Action": [
+        "sns:Publish"
+      ],
+      "Resource": "arn:aws:sns:ap-northeast-1:<123456789012>:ec-order-event"
+    }
+  ]
+}
